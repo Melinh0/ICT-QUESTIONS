@@ -1,1 +1,10 @@
-.venv
+.venv/
+__pycache__/
+*.pyc
+
+# Dados locais do usuário
+backup/
+
+# Artefatos
+*.docx
+debug_*.txt

@@ -1,235 +1,109 @@
 # ICT-QUESTIONS
 
-Sistema completo para processamento e gerenciamento de questões de múltipla escolha para estudos de certificação HCIA Computing.
+Aplicação desktop para estudo de questões de certificação HCIA Computing.
 
-## 📋 Descrição do Projeto
+## Descrição
 
-Este projeto consiste em uma aplicação desktop para estudo de questões de certificação, com funcionalidades de:
+App em Python (CustomTkinter) com 695 questões de múltipla escolha, gabaritos e explicações em português.
 
-- **Processamento automático** de documentos DOCX com questões
-- **Reconhecimento de texto** usando Microsoft Copilot
-- **Interface gráfica** para estudo e revisão
-- **Sistema de unificação** de bancos de questões
-- **Exportação** para formato Django fixture
+**Interface redesenhada para foco e conforto:**
+- Tema claro e **modo escuro** (padrão) com toggle instantâneo
+- Seleção de alternativa por clique na linha inteira + teclas **A/B/C/D**
+- Fluxo "responder → revelar": o gabarito e explicação só aparecem quando você clica em **Revelar resposta** (ou `Enter`)
+- Feedback visual imediato: alternativa correta em verde, sua resposta errada em vermelho
+- Barra de menus discreta: Arquivo / Estudo / Editar / Tema / Idioma
+- Barra de progresso e estatísticas no cabeçalho
+- Atalhos de teclado para estudo fluido
 
-## 🛠️ Configuração do Ambiente
+**Funcionalidades:**
+- Navegação entre questões com busca por texto (enunciado, tradução e alternativas)
+- Alternância de idioma Português/Inglês (tradução via Google Translate, feita sob demanda com cache; falha gracefully para inglês se offline)
+- Exibição de resposta correta e explicação detalhada
+- Edição do gabarito e da explicação dentro do app
+- Estatísticas de desempenho (acertos, erros, progresso, questões não respondidas)
+- Backup automático do progresso em `backup/study_backup.json` (inclui tema preferido)
 
-### Pré-requisitos
+## Requisitos
 
-- Python 3.8 ou superior
-- Git
-- Navegador Microsoft Edge (para integração com Copilot)
+- Python 3.10+
+- Conexão com internet (para tradução)
 
-### 1. Clonar o Repositório
+## Instalação
 
 ```bash
 git clone https://github.com/seu-usuario/ICT-QUESTIONS.git
 cd ICT-QUESTIONS
-```
-
-### 2. Criar Ambiente Virtual
-
-**Windows:**
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-**Linux/MacOS:**
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Instalar Dependências
-
-```bash
+python -m venv .venv
+.venv\Scripts\activate      # Windows
 pip install -r requirements.txt
 ```
 
-### 4. Estrutura do Projeto
+## Uso
+
+```bash
+python app.py
+```
+
+O app encontra o arquivo de questões em `questoes_explicadas/explicacoes_completas.json` (versionado). Os caminhos são resolvidos a partir da localização do script — pode rodar de qualquer diretório.
+
+## Atalhos de teclado
+
+| Tecla | Ação |
+|-------|------|
+| **A / B / C / D** | Seleciona a alternativa correspondente |
+| **Enter** | Revela / oculta a resposta e explicação |
+| **← / →** | Questão anterior / próxima |
+| **Esc** | Fecha diálogos (busca, estatísticas, edição) |
+
+## Estrutura
 
 ```
 ICT-QUESTIONS/
-├── venv/                          # Ambiente virtual
-├── questoes_processadas_copilot/  # Questões processadas por imagens
-├── questoes_processadas_docx/     # Questões processadas por texto
-├── questoes_unificadas/           # Banco de questões unificado
-├── study_app.py                   # Aplicação principal de estudo
-├── extractor_copilot_images.py    # Extrator via imagens
-├── extractor_docx_text.py         # Extrator via texto DOCX
-├── unificador_questoes.py         # Unificador de bancos
-├── requirements.txt               # Dependências do projeto
-└── README.md                      # Este arquivo
+├── app.py                          # Aplicação principal (Tkinter)
+├── questoes_explicadas/
+│   └── explicacoes_completas.json  # Banco de questões (695 questões)
+├── backup/
+│   └── study_backup.json           # Progresso do estudo (gerado, não versionado)
+├── requirements.txt
+└── README.md
 ```
 
-## 📦 Dependências do Projeto
+## Formato dos dados
 
-O arquivo `requirements.txt` contém:
+As questões seguem o formato de fixture Django (`questions.Question` + `alternatives.Alternative`):
 
-```txt
-tkinter
-pillow
-deep-translator
-pyautogui
-pyperclip
-python-docx
-json
-datetime
-glob
-re
-os
-sys
-time
-```
-
-## 🚀 Como Usar
-
-### 1. Processamento de Documentos
-
-**Processar via Imagens (Copilot):**
-```bash
-python extractor_copilot_images.py
-```
-
-**Processar via Texto DOCX:**
-```bash
-python extractor_docx_text.py
-```
-
-### 2. Unificar Bancos de Questões
-
-```bash
-python unificador_questoes.py
-```
-
-### 3. Executar Aplicação de Estudo
-
-```bash
-python study_app.py
-```
-
-## ⚙️ Configuração do Copilot
-
-Para usar o processamento automático com Copilot:
-
-1. Tenha o Microsoft Edge instalado
-2. Faça login com uma conta Microsoft
-3. Acesse o Copilot (copilot.microsoft.com)
-4. Posicione a janela do navegador conforme as coordenadas configuradas
-
-## 🎯 Funcionalidades da Aplicação
-
-### Interface de Estudo
-- Navegação entre questões
-- Alternância de idioma (Português/Inglês)
-- Exibição de respostas e explicações
-- Informações sobre nível e track das questões
-
-### Processamento Automático
-- Extração de texto de documentos DOCX
-- Reconhecimento de imagens com Copilot
-- Organização automática de questões
-- Obtenção de gabaritos via IA
-
-### Gerenciamento de Dados
-- Unificação de múltiplos bancos
-- Remoção de duplicatas
-- Exportação para JSON/Django
-- Relatórios detalhados
-
-## 🔧 Solução de Problemas
-
-### Erros Comuns
-
-**ImportError: No module named 'tkinter'**
-```bash
-# Ubuntu/Debian
-sudo apt-get install python3-tk
-
-# Windows (usando Python oficial)
-# O Tkinter já vem incluído
-```
-
-**PyAutoGUI - Permissão de Tela (MacOS)**
-- Acesse: System Preferences → Security & Privacy → Privacy → Accessibility
-- Adicione o Terminal ou seu IDE à lista
-
-**Copilot não responde**
-- Verifique se está logado no Microsoft Edge
-- Confirme se o Copilot está acessível
-- Ajuste as coordenadas em `extractor_copilot_images.py`
-
-### Ajuste de Coordenadas
-
-Se a automação não funcionar, edite as coordenadas no código:
-
-```python
-self.coordenadas = {
-    'campo_prompt': (x, y),  # Ajuste conforme sua tela
-    'enviar_mensagem': (x, y),
-    # ... outras coordenadas
-}
-```
-
-## 📊 Estrutura de Dados
-
-### Formato das Questões
-```json
-{
-    "enunciado": "Texto da pergunta",
-    "alternativas": {
-        "A": "Texto alternativa A",
-        "B": "Texto alternativa B",
-        "C": "Texto alternativa C", 
-        "D": "Texto alternativa D"
-    },
-    "item_correto": "A",
-    "explicacao": "Explicação detalhada",
-    "fonte": "Fonte da resposta"
-}
-```
-
-### Formato Django Fixture
 ```json
 [
-    {
-        "model": "yourapp.Question",
-        "pk": 1,
-        "fields": {
-            "text": "Enunciado...",
-            "level": "HCIA",
-            "has_answer": true
-        }
+  {
+    "model": "questions.Question",
+    "pk": 1,
+    "fields": {
+      "text": "Question text...",
+      "level": "HCIA",
+      "track": "Computing",
+      "has_answer": true,
+      "weight": 1,
+      "explicacao": "Explicação em português"
     }
+  },
+  {
+    "model": "alternatives.Alternative",
+    "pk": 1,
+    "fields": {
+      "question": 1,
+      "text": "Alternative text...",
+      "is_correct": true
+    }
+  }
 ]
 ```
 
-## 🤝 Contribuição
+## Solução de problemas
 
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
+**`ModuleNotFoundError: No module named 'tkinter'`** — no Linux: `sudo apt-get install python3-tk`. No Windows com o Python oficial, o Tkinter já vem incluído.
 
-## 🆕 Atualizações Futuras
+**Tradução não funciona** — é preciso conexão com internet; o app usa a API gratuita do Google Translate via `deep-translator`.
 
-- [ ] Integração com API oficial do Copilot
-- [ ] Sistema de revisão espaçada
-- [ ] Exportação para Anki
-- [ ] Estatísticas de desempenho
-- [ ] Modo simulado de prova
+## Licença
 
-## 📞 Suporte
-
-Em caso de problemas:
-
-1. Verifique se todas as dependências foram instaladas
-2. Confirme que o ambiente virtual está ativado
-3. Execute `python --version` para verificar a versão do Python
-4. Consulte a seção de Solução de Problemas acima
-
----
-
-**Desenvolvido para estudos de certificação HCIA Computing** 🎓
+Projeto de estudos pessoais para certificação HCIA Computing.

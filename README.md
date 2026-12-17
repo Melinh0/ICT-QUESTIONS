@@ -10,6 +10,19 @@ gabarito, explicação, busca, estatísticas, temas, português/inglês) e ganha
 aba **Tutor IA** que explica cada questão com base nos documentos oficiais,
 citando fonte e página.
 
+O tutor combina três técnicas para potencializar as respostas do modelo:
+
+- **RAG — Retrieval-Augmented Generation**: quebra os documentos em chunks, gera
+  embeddings locais e consulta a base vetorial a cada pergunta. Bom para bases
+  grandes, atualizações frequentes e citações.
+- **CAG — Cache-Augmented Generation**: antecipa ou reutiliza conhecimento em
+  cache (respostas equivalentes, prefixo de prompt e contexto pré-computado)
+  para cortar latência. Fica limitado pelo tamanho da janela de contexto e pelo
+  risco de dado defasado.
+- **KAG — Knowledge-Augmented Generation**: organiza entidades, atributos e
+  relações em grafo para consultas multi-hop, desambiguação e rastreabilidade.
+  Exige mais trabalho de modelagem e manutenção.
+
 ## Início rápido
 
 ```bash
@@ -45,10 +58,10 @@ questões ──build_finetune_dataset──► data/finetune ──train_lora�
 
 | técnica | o que faz | onde |
 | --- | --- | --- |
-| **RAG** | quebra documentos em chunks, gera embeddings locais e recupera os trechos mais relevantes a cada pergunta, com citação de documento e página | `ai/vectorstore.py`, `ai/chunking.py`, `pipeline/build_vectorstore.py` |
-| **CAG** | reutiliza respostas semanticamente idênticas (SQLite), mantém o prefixo do prompt congelado para reaproveitar o KV cache do Ollama e pré-computa o contexto de todas as questões | `ai/cag.py`, `pipeline/precompute_cache.py` |
-| **KAG** | extrai entidades (comandos, pacotes, serviços, caminhos, conceitos) e relações em grafo, permitindo consultas multi-hop e desambiguação | `ai/kag.py`, `pipeline/build_kgraph.py` |
-| **Fine-tuning** | monta o dataset SFT a partir das questões explicadas e treina um adaptador LoRA (em máquina com GPU) | `ai/finetune.py`, `pipeline/train_lora.py` |
+| **RAG (Retrieval-Augmented Generation)** | quebra documentos em chunks, gera embeddings locais e consulta a base vetorial a cada pergunta, recuperando os trechos mais relevantes com citação de documento e página. Ideal para bases grandes e atualizações frequentes | `ai/vectorstore.py`, `ai/chunking.py`, `pipeline/build_vectorstore.py` |
+| **CAG (Cache-Augmented Generation)** | reutiliza conhecimento em cache para cortar latência: respostas semanticamente idênticas voltam do cache (SQLite), o prefixo do prompt fica congelado para reaproveitar o KV cache do Ollama e o contexto de todas as questões é pré-computado | `ai/cag.py`, `pipeline/precompute_cache.py` |
+| **KAG (Knowledge-Augmented Generation)** | organiza entidades (comandos, pacotes, serviços, caminhos, conceitos), atributos e relações em grafo, permitindo consultas multi-hop, desambiguação e rastreabilidade de cada afirmação | `ai/kag.py`, `pipeline/build_kgraph.py` |
+| **Fine-tuning (SFT + LoRA)** | monta o dataset de ajuste a partir das questões já explicadas e treina um adaptador LoRA sobre o modelo base (em máquina com GPU) | `ai/finetune.py`, `pipeline/train_lora.py` |
 
 ## Estrutura
 

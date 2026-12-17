@@ -5,8 +5,10 @@ description: >
   ICT-QUESTIONS study app or any of its AI pipelines (document extraction,
   vector store, knowledge graph, caches, fine-tuning dataset, UI). It encodes
   the architecture, conventions, data contracts and runbook of this repository.
-  Trigger on: questoes, explicacoes, RAG, KAG, CAG, Chroma/vectorstore, Ollama,
-  qwen, nomic-embed, fine-tuning LoRA, app.py, pipeline/, data/.
+  Trigger on: questoes, explicacoes, RAG (Retrieval-Augmented Generation),
+  CAG (Cache-Augmented Generation), KAG (Knowledge-Augmented Generation),
+  Chroma/vectorstore, Ollama, qwen, nomic-embed, fine-tuning LoRA, app.py,
+  pipeline/, data/.
 metadata:
   opencode/autoinvoke: true
 ---

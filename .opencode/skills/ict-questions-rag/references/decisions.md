@@ -3,15 +3,17 @@
 ## Restrições do ambiente (dezembro/2026)
 
 - Sem GPU NVIDIA; 28 núcleos de CPU e 31 GB de RAM. Inferência local em CPU.
-- Ollama 0.6.0 já instalado; `qwen2.5:3b-instruct` (1.9 GB) e
-  `nomic-embed-text` (274 MB) escolhidos por rodarem bem em CPU.
+- Ollama 0.6.0 já instalado; `qwen2.5:3b-instruct` (1.9 GB) escolhido por rodar
+  bem em CPU. Embeddings usam `sentence-transformers` com
+  `paraphrase-multilingual-MiniLM-L12-v2` (~4600 textos/s) — `nomic-embed-text`
+  via Ollama fica como alternativa, mas leva ~8 s por texto nesta máquina.
 - Nenhuma dependência de serviço externo de IA foi introduzida.
 
 ## Escolhas técnicas
 
 | decisão | motivo |
 | --- | --- |
-| índice vetorial próprio (NumPy + JSONL) em vez de Chroma/FAISS | zero serviço, zero daemon, arquivos versionáveis e busca legível; dimensionalidade 768 do `nomic-embed-text` cabe confortavelmente em memória |
+| índice vetorial próprio (NumPy + JSONL) em vez de Chroma/FAISS | zero serviço, zero daemon, arquivos versionáveis e busca legível; a matriz (3847 x 384 floats = 6 MB) cabe confortavelmente em memória |
 | extração de PDF com `pdftotext -layout` | já instalado, rápido, preserva colunas de comandos |
 | DOCX/PPTX/XLSX com stdlib | evita `python-docx`/`python-pptx` no caminho crítico |
 | vocabulário fechado de relações no KAG | extração por LLM em CPU é modesta; grafo consultável exige consistência |

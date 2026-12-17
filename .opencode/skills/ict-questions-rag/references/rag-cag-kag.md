@@ -10,8 +10,8 @@ cada pergunta. Bom para bases grandes, atualizações frequentes e citações.
 | etapa | onde | detalhe |
 | --- | --- | --- |
 | extração | `pipeline/extract_documents.py` | PDF/DOCX/PPTX/XLSX/TXT → páginas limpas |
-| chunking | `ai/chunking.py` | ~1200 chars, overlap 160, detecção de seção, mínimo 120 chars |
-| embeddings | `ai/ollama_client.py` | `nomic-embed-text` (768 dims) em lotes de 16 |
+| chunking | `ai/chunking.py` | ~1200 chars, overlap 160, detecção de seção, mínimo 80 chars |
+| embeddings | `ai/embeddings.py` | `paraphrase-multilingual-MiniLM-L12-v2` (384 dims) por padrão; `nomic-embed-text` via Ollama como alternativa |
 | índice | `ai/vectorstore.py` | `matrix.npy` + `chunks.jsonl` + `index.json` em `data/vectorstore` |
 | busca | `VectorStore.search` | híbrida: `0.72·cosseno + 0.28·overlap lexical`, `min_score` 0.18 |
 | contexto | `ai/prompts.py` | blocos `[n] título (idioma, p. N)` + texto do chunk |

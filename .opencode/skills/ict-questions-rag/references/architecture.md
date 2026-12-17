@@ -40,6 +40,20 @@ Chaves novas da UI de IA: `menu_ai`, `tab_explanation`, `tab_ai`, `tab_details`,
 `generate()`, `embed()` em lote via `/api/embed` (fallback `/api/embeddings`),
 `is_available()`, `list_models()`, `has_model()`. Erros viram `OllamaUnavailable`.
 
+### `embeddings.py`
+Dois backends intercambiáveis atrás da interface `Embedder` (`embed`, `embed_one`,
+`name`, `dimension`):
+
+- `SentenceEmbedder` — `sentence-transformers` com
+  `paraphrase-multilingual-MiniLM-L12-v2` (384 dims). Padrão: ~4600 textos/s em
+  CPU, multilíngue (serve os documentos em português).
+- `OllamaEmbedder` — `nomic-embed-text` (768 dims) via API do Ollama, sem
+  instalação extra, porém ~8 s por texto em CPU.
+
+`create_embedder(settings)` escolhe por `model.embedding_provider`
+(`sentence` | `ollama`). **O índice guarda o modelo usado em `index.json`:
+trocar de provedor exige `build_vectorstore --force`.**
+
 ### `chunking.py`
 `Document` (doc_id, title, source_file, kind, language, tags, pages[list],
 sections, meta) ↔ `to_dict/from_dict` (formato de `data/documents/text/*.json`).
@@ -50,10 +64,13 @@ em maiúsculas e descarta chunks com menos de 120 caracteres. Cada `Chunk` guard
 “documento + página” na resposta.
 
 ### `vectorstore.py`
-`VectorStore(directory, client, embedding_model)` persiste:
+`VectorStore(directory, embedder, embedding_model)` persiste:
 - `index.json` — modelo, dimensão, contagem, documentos, timestamp;
 - `matrix.npy` — matriz `float32` normalizada L2 (produto escalar = cosseno);
 - `chunks.jsonl` — metadados + texto de cada chunk.
+
+O `embedder` vem de `ai/embeddings.py` (`SentenceEmbedder` por padrão,
+`OllamaEmbedder` como alternativa). Trocar de provedor exige reconstruir o índice.
 
 `build(docs, chunk_chars, overlap, progress)` embeda em lotes de 16 e grava.
 `search(query, top_k, min_score, hybrid, language, tags)` pontua
@@ -122,7 +139,7 @@ parâmetros LoRA.
 
 | script | função |
 | --- | --- |
-| `setup_models.py` | checa/baixa `qwen2.5:3b-instruct` e `nomic-embed-text` |
+| `setup_models.py` | checa/baixa `qwen2.5:3b-instruct` e `nomic-embed-text` (só necessário com `embedding_provider: ollama`) |
 | `extract_documents.py` | ZIP → `data/documents/text/*.json` + `index.json` + `manifest.json` |
 | `build_vectorstore.py` | chunks → embeddings → `data/vectorstore` |
 | `build_kgraph.py` | padrões + LLM → `data/knowledge/graph.json` |

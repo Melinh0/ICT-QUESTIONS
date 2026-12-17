@@ -1370,10 +1370,15 @@ class StudyApp:
         self._refresh_ai_buttons()
 
     def _refresh_ai_buttons(self):
-        enabled = self.ai_enabled and self.pipeline is not None and not self.ai_streaming
+        usable = (
+            self.ai_enabled
+            and self.pipeline is not None
+            and self.pipeline.model_available()
+        )
+        state = "normal" if usable else "disabled"
         for button in self.ai_quick_buttons:
-            button.configure(state="normal" if enabled else "disabled")
-        self.ai_ask_btn.configure(state="normal" if enabled else "disabled")
+            button.configure(state=state)
+        self.ai_ask_btn.configure(state=state)
 
     def ask_ai(self, task: str = "explain"):
         if not self.ai_enabled or self.pipeline is None or self.ai_worker is None:

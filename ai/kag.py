@@ -79,6 +79,10 @@ _WEAK_HEADS = {
     "tool", "command", "file", "directory", "protocol", "interface", "rewrite",
     "multi", "full", "standard", "official", "default", "existing", "following",
 }
+_PLACEHOLDER_NAMES = {
+    "name", "unit", "example", "foo", "bar", "baz", "test", "service", "servico",
+    "your", "my", "some", "example-service", "unit-name", "x", "y", "z",
+}
 _CONFIG_PATH_RE = re.compile(
     r"\b([a-z0-9-]{3,24})\s+(?:service|daemon)\s+"
     r"(?:reads|uses|is configured in|configuration|configuration file|"
@@ -150,10 +154,14 @@ class _InlinePatternsMixin:
             if command not in COMMAND_WHITELIST:
                 continue
             target = target.rstrip(".,;:")
+            if entity_id(target) in _PLACEHOLDER_NAMES:
+                continue
             command_id = self.add_entity(command, "command", doc_id, page)
             target_id = entity_id(target)
             if target.endswith((".service", ".socket", ".timer", ".target")):
                 name = target.rsplit(".", 1)[0]
+                if name in _PLACEHOLDER_NAMES:
+                    continue
                 unit_id = self.add_entity(name, "service", doc_id, page)
                 self.add_relation(
                     command_id, "manages", unit_id,

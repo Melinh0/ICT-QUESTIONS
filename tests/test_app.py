@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Testes de fumaça da interface (requerem display gráfico).
-
-    python -m pytest tests/test_app.py -q
-
-Sem DISPLAY, os testes são ignorados automaticamente.
-"""
 
 from __future__ import annotations
 
@@ -26,7 +20,6 @@ REQUIRES_DISPLAY = pytest.mark.skipif(
     not os.environ.get("DISPLAY"), reason="sem display gráfico disponível"
 )
 
-
 def test_i18n_keys_are_complete():
     english = UI["english"]
     portuguese = UI["portuguese"]
@@ -35,12 +28,10 @@ def test_i18n_keys_are_complete():
         for key in ("title", "question_of", "ai_placeholder", "settings_model"):
             assert key in table
 
-
 def test_translate_formats_placeholders():
     assert translate("portuguese", "question_of", i=1, n=10) == "Questão 1 de 10"
     assert translate("english", "score", c=1, w=2, p="33.3")
     assert translate("portuguese", "chave_inexistente") == "chave_inexistente"
-
 
 def test_store_loads_real_question_bank():
     store = QuestionStore()
@@ -50,7 +41,6 @@ def test_store_loads_real_question_bank():
     assert first.text_en
     assert first.alternatives, "questão sem alternativas"
     assert first.correct_answer in first.alternatives
-
 
 @REQUIRES_DISPLAY
 def test_app_builds_and_renders():

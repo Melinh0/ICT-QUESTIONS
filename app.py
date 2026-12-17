@@ -53,7 +53,6 @@ AI_QUICK_TASKS = (
     ("example", "ai_quick_example"),
 )
 
-
 class AIWorker:
     def __init__(self, pipeline: Any, event_queue: "queue.Queue"):
         self.pipeline = pipeline
@@ -101,7 +100,6 @@ class AIWorker:
             self.queue.put(("ai", {"type": "error", "text": str(error)}))
         finally:
             self.active = False
-
 
 class StudyApp:
     def __init__(self, root: tk.Tk, settings: Optional[Settings] = None):
@@ -160,9 +158,6 @@ class StudyApp:
         self.calculate_performance_from_backup()
         self._poll_ai_queue()
 
-    # ------------------------------------------------------------------
-    # Dados
-    # ------------------------------------------------------------------
     def _load_questions(self) -> bool:
         try:
             self.questions = self.store.load()
@@ -214,9 +209,6 @@ class StudyApp:
         except (OSError, ValueError):
             return {}
 
-    # ------------------------------------------------------------------
-    # i18n
-    # ------------------------------------------------------------------
     def t(self, key: str, **kwargs: Any) -> str:
         return translate(self.current_language, key, **kwargs)
 
@@ -294,9 +286,6 @@ class StudyApp:
         self._update_theme_btn()
         self.save_backup()
 
-    # ------------------------------------------------------------------
-    # Backup
-    # ------------------------------------------------------------------
     def ensure_backup_dir(self):
         self.store.backup_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -320,9 +309,6 @@ class StudyApp:
         except Exception as error:  # noqa: BLE001
             print(f"Erro ao calcular desempenho: {error}")
 
-    # ------------------------------------------------------------------
-    # Menu
-    # ------------------------------------------------------------------
     def _build_menu(self):
         self.menubar = tk.Menu(self.root)
 
@@ -383,9 +369,6 @@ class StudyApp:
         if self.current_language != "portuguese":
             self.toggle_language()
 
-    # ------------------------------------------------------------------
-    # Interface
-    # ------------------------------------------------------------------
     def _build_widgets(self):
         main = ctk.CTkFrame(self.root, corner_radius=0)
         main.pack(fill="both", expand=True, padx=24, pady=24)
@@ -774,9 +757,6 @@ class StudyApp:
         self.tabview.set("Tutor IA")
         self.ai_entry.focus_set()
 
-    # ------------------------------------------------------------------
-    # Fluxo de estudo
-    # ------------------------------------------------------------------
     def refresh_alternatives(self):
         question = self.questions[self.current_question_index] if self.questions else None
         selected = self.selected_alternative.get()
@@ -1011,9 +991,6 @@ class StudyApp:
             self.current_question_index -= 1
             self.show_question()
 
-    # ------------------------------------------------------------------
-    # Tradução
-    # ------------------------------------------------------------------
     def translate_current_question_to_portuguese(self) -> Optional[str]:
         if not self.questions or self.translator is None:
             return None
@@ -1044,9 +1021,6 @@ class StudyApp:
             print(f"Erro ao traduzir explicação: {error}")
             return None
 
-    # ------------------------------------------------------------------
-    # Busca
-    # ------------------------------------------------------------------
     def open_search_dialog(self):
         dialog = ctk.CTkToplevel(self.root)
         dialog.title(self.t("search_title"))
@@ -1151,7 +1125,6 @@ class StudyApp:
         window.destroy()
         self.show_question()
 
-    # Estatísticas
     def show_statistics(self):
         dialog = ctk.CTkToplevel(self.root)
         dialog.title(self.t("stats_title"))
@@ -1244,9 +1217,6 @@ class StudyApp:
             ).pack(side="left", fill="both", expand=True, pady=8, padx=(0, 10))
             item.bind("<Button-1>", lambda e, i=idx: self._go_to_question(i, dialog))
 
-    # ------------------------------------------------------------------
-    # Edição
-    # ------------------------------------------------------------------
     def edit_correct_answer(self):
         if not self.questions:
             return
@@ -1341,9 +1311,6 @@ class StudyApp:
             text_color=("gray20", "gray80"), border_color=("gray60", "gray40")
         ).pack(side="right", padx=(0, 8))
 
-    # ------------------------------------------------------------------
-    # Tutor IA
-    # ------------------------------------------------------------------
     def ai_status(self) -> str:
         if not self.ai_enabled or self.pipeline is None:
             return self.t("ai_offline")
@@ -1701,13 +1668,11 @@ class StudyApp:
             return self.original_questions[index]
         return None
 
-
 def main():
     settings = Settings.load()
     root = ctk.CTk()
     app = StudyApp(root, settings)
     root.mainloop()
-
 
 if __name__ == "__main__":
     main()

@@ -1,23 +1,8 @@
-"""Backends de embeddings (locais).
-
-Dois provedores intercambiáveis, escolhidos por ``model.embedding_provider``:
-
-- ``ollama``   — ``nomic-embed-text`` (768 dims, multilíngue). Sem instalação
-  extra, porém lento em CPU (~8 s por texto curto).
-- ``sentence`` — ``sentence-transformers`` com um modelo pequeno local
-  (multilíngue). Muito mais rápido em CPU e sem custo de RAM do servidor;
-  requer ``pip install sentence-transformers``.
-
-O índice vetorial guarda a dimensão usada; os dois provedores não são
-intercambiáveis em um mesmo índice — trocar de provedor exige reconstruir.
-"""
-
 from __future__ import annotations
 
 from typing import Any, List, Optional, Protocol
 
 from core.config import Settings
-
 
 class Embedder(Protocol):
     dimension: int
@@ -28,7 +13,6 @@ class Embedder(Protocol):
 
     def embed_one(self, text: str) -> List[float]:
         ...
-
 
 class OllamaEmbedder:
     def __init__(self, model: str, base_url: str = "http://127.0.0.1:11434",
@@ -52,7 +36,6 @@ class OllamaEmbedder:
 
     def embed_one(self, text: str) -> List[float]:
         return self.client.embed_one(text)
-
 
 class SentenceEmbedder:
     def __init__(
@@ -90,7 +73,6 @@ class SentenceEmbedder:
         )[0]
         return list(map(float, vector))
 
-
 def create_embedder(settings: Settings) -> Embedder:
     provider = str(settings.get("model.embedding_provider", "sentence")).lower()
     if provider == "ollama":
@@ -109,7 +91,6 @@ def create_embedder(settings: Settings) -> Embedder:
         ),
         batch_size=int(settings.get("model.embedding_batch", 32)),
     )
-
 
 def embedder_available(settings: Settings) -> bool:
     provider = str(settings.get("model.embedding_provider", "sentence")).lower()

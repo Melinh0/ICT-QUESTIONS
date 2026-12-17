@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Testes de unidade do núcleo (sem depender de GPU ou do Ollama).
-
-    python -m pytest tests/ -q
-    python tests/test_core.py
-"""
 
 from __future__ import annotations
 
@@ -25,7 +20,6 @@ from core.models import Question
 from core.store import QuestionStore
 from core.textutil import detect_language, normalize, slugify, snippet
 
-
 def _question(qid: int = 1) -> Question:
     return Question(
         id=qid,
@@ -37,7 +31,6 @@ def _question(qid: int = 1) -> Question:
         track="Computing",
         has_answer=True,
     )
-
 
 def _doc(doc_id: str = "doc-a") -> Document:
     return Document(
@@ -53,7 +46,6 @@ def _doc(doc_id: str = "doc-a") -> Document:
         ],
     )
 
-
 def test_config_defaults_and_overrides():
     settings = Settings.load()
     assert settings.get("model.chat_model") == "qwen2.5:3b-instruct"
@@ -62,7 +54,6 @@ def test_config_defaults_and_overrides():
     assert custom.get("rag.top_k") == 3
     assert settings.get("rag.top_k") == 6
     assert settings.path("data.questions").name == "explicacoes_completas.json"
-
 
 def test_question_store_roundtrip():
     settings = Settings.load()
@@ -81,14 +72,12 @@ def test_question_store_roundtrip():
         store.apply_backup(payload)
         assert store.questions[0].correct_answer == "B"
 
-
 def test_recompute_performance():
     store = QuestionStore(Settings.load())
     store.questions = [_question(1), _question(2)]
     performance, correctness = store.recompute_performance({0: "B", 1: "A"})
     assert performance == {"correct": 1, "incorrect": 1}
     assert correctness[0] is True and correctness[1] is False
-
 
 def test_chunking_keeps_pages_and_sections():
     document = _doc()
@@ -100,7 +89,6 @@ def test_chunking_keeps_pages_and_sections():
         assert chunk.language == "en"
     assert all(chunk.text.strip() for chunk in chunks)
 
-
 def test_document_serialization():
     document = _doc()
     restored = Document.from_dict(document.to_dict())
@@ -108,11 +96,9 @@ def test_document_serialization():
     assert restored.pages == document.pages
     assert restored.tags == document.tags
 
-
 class _FakeEmbedder:
     def embed_one(self, text: str):
         return [1.0, 0.0, 0.0] if "ssh" in text else [0.0, 1.0, 0.0]
-
 
 def test_vectorstore_search_without_ollama():
     import numpy as np
@@ -150,7 +136,6 @@ def test_vectorstore_search_without_ollama():
         assert reloaded.load()
         assert reloaded.stats()["chunks"] == 2
 
-
 def test_graph_rules_and_facts():
     graph = KnowledgeGraph()
     document = _doc()
@@ -164,7 +149,6 @@ def test_graph_rules_and_facts():
     )
     assert facts, "esperado ao menos um fato do grafo"
     assert any("sshd" in fact for fact in facts)
-
 
 def test_cache_prefix_freeze_and_question_cache():
     freezer = PrefixFreezer(enabled=True)
@@ -183,7 +167,6 @@ def test_cache_prefix_freeze_and_question_cache():
         reloaded = QuestionContextCache(Path(tmp) / "q.json")
         assert reloaded.get(7) == {"chunks": []}
         assert reloaded.get(8) is None
-
 
 def test_prompts_build_messages():
     from core.models import RetrievalResult
@@ -212,14 +195,12 @@ def test_prompts_build_messages():
     free = build_messages(question, retrieval, task="free", language="pt")
     assert "EXPLANATION" not in free[-1]["content"].split("CONTEXTO")[0]
 
-
 def test_textutil_helpers():
     assert normalize("café") == "café"
     assert detect_language("você pode instalar o pacote no servidor") == "pt"
     assert detect_language("you can install the package on the server") == "en"
     assert slugify("System Management") == "system-management"
     assert snippet("a" * 500).endswith("…")
-
 
 def test_response_cache_requires_model():
     with tempfile.TemporaryDirectory() as tmp:
@@ -228,7 +209,6 @@ def test_response_cache_requires_model():
         )
         assert cache.lookup("ola") is None
         assert cache.stats()["entries"] == 0
-
 
 if __name__ == "__main__":
     failures = 0

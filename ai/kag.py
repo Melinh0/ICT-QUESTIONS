@@ -129,10 +129,8 @@ _INLINE_CMD_RE = re.compile(
     r"show|list|create|delete|add|mask)\s+([a-z0-9@._+-]{3,40})"
 )
 
-
 def entity_id(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.strip().lower()).strip("_")
-
 
 class _InlinePatternsMixin:
     def _ingest_inline_patterns(self, text: str, doc_id: str, page: int) -> int:
@@ -202,7 +200,6 @@ class _InlinePatternsMixin:
                         doc_id=doc_id, page=page,
                     )
         return len(self.edges) - before
-
 
 class KnowledgeGraph(_InlinePatternsMixin):
     def __init__(self, path: Optional[Path] = None, client: Optional[OllamaClient] = None):

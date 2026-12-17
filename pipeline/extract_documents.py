@@ -189,7 +189,6 @@ def repair_name(name: str) -> str:
             return fixed
     return name
 
-
 def clean_title(path: Path, first_page: str) -> str:
     stem = repair_name(path.stem)
     stem = _HASH_PREFIX.sub("", stem)

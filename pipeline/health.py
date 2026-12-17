@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Diagnóstico completo do ambiente, dos dados e dos índices.
-
-    python -m pipeline.health [--json]
-
-Verifica: dependências, Ollama e modelos, questões, documentos extraídos,
-banco vetorial, grafo de conhecimento e caches.
-"""
 
 from __future__ import annotations
 
@@ -16,7 +9,6 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
 
 def check(settings) -> dict:
     report: dict = {"ok": True, "checks": []}
@@ -108,7 +100,6 @@ def check(settings) -> dict:
 
     return report
 
-
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Diagnostico do ICT-QUESTIONS")
     parser.add_argument("--json", action="store_true", help="saída em JSON")
@@ -125,7 +116,6 @@ def main(argv=None) -> int:
             print(f"[{mark}] {item['name']}: {item['detail']}")
         print("\nstatus:", "pronto" if report["ok"] else "com pendências")
     return 0 if report["ok"] else 1
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

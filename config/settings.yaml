@@ -1,0 +1,99 @@
+# ---------------------------------------------------------------------------
+# ICT-QUESTIONS — configuração central
+# Todos os valores podem ser sobrescritos por variáveis de ambiente ICT_*
+# (ex.: ICT_MODEL=qwen2.5:3b-instruct) ou pelo diálogo "IA > Configurações".
+# ---------------------------------------------------------------------------
+
+app:
+  name: "ICT-QUESTIONS"
+  window: "1180x860"
+  min_window: "940x680"
+  font: "Segoe UI"
+  language: "english"        # english | portuguese
+  theme: "dark"              # dark | light
+
+data:
+  questions: "questoes_explicadas/explicacoes_completas.json"
+  backup: "backup/study_backup.json"
+  documents_raw: "data/documents/raw"
+  documents_text: "data/documents/text"
+  vectorstore: "data/vectorstore"
+  knowledge: "data/knowledge/graph.json"
+  cache: "data/cache"
+  finetune: "data/finetune"
+
+# ---------------------------------------------------------------------------
+# Modelo local (Ollama). Nenhuma chamada externa: tudo roda na máquina.
+# ---------------------------------------------------------------------------
+model:
+  provider: ollama           # ollama | disabled
+  base_url: "http://127.0.0.1:11434"
+  chat_model: "qwen2.5:3b-instruct"
+  embedding_provider: "sentence"   # sentence (rápido em CPU) | ollama
+  embedding_model: "nomic-embed-text"
+  embedding_model_sentence: "paraphrase-multilingual-MiniLM-L12-v2"
+  embedding_batch: 32
+  temperature: 0.2
+  top_p: 0.9
+  num_ctx: 8192
+  max_tokens: 700
+  keep_alive: "30m"          # mantém o modelo carregado (reaproveita KV cache)
+  timeout: 180
+  enabled: true
+  response_language: "auto"  # auto (segue o idioma da UI) | pt | en
+
+# ---------------------------------------------------------------------------
+# RAG — Retrieval-Augmented Generation
+# ---------------------------------------------------------------------------
+rag:
+  enabled: true
+  top_k: 6                   # chunks recuperados por consulta
+  chunk_chars: 1200          # tamanho alvo do chunk
+  chunk_overlap: 160         # sobreposição entre chunks
+  hybrid: true               # combina similaridade vetorial + overlap lexical
+  max_context_chars: 6000    # limite de contexto enviado ao modelo
+  min_score: 0.18            # descarta chunks pouco relevantes
+  show_citations: true
+
+# ---------------------------------------------------------------------------
+# CAG — Cache-Augmented Generation
+# ---------------------------------------------------------------------------
+cag:
+  enabled: true
+  db: "data/cache/cag.sqlite"
+  similarity: 0.93           # similaridade mínima para reusar resposta cacheada
+  max_entries: 4000
+  ttl_days: 90               # invalida conhecimento defasado
+  precompute_questions: true # pré-calcula contexto de todas as questões (cache antecipatório)
+  prefix_freeze: true        # mantém system prompt estável p/ reuso do KV cache
+
+# ---------------------------------------------------------------------------
+# KAG — Knowledge-Augmented Generation
+# ---------------------------------------------------------------------------
+kag:
+  enabled: true
+  graph: "data/knowledge/graph.json"
+  max_hops: 2                # consultas multi-hop
+  max_facts: 12
+  llm_extraction: true       # usa o modelo local para extrair triplas
+  llm_chunks: 400            # quantos chunks passam pela extração com LLM
+  fuzzy_threshold: 0.82
+
+# ---------------------------------------------------------------------------
+# Fine-tuning (LoRA) — pipeline de dados + treino
+# ---------------------------------------------------------------------------
+finetune:
+  dataset: "data/finetune/sft_dataset.jsonl"
+  base_model: "qwen2.5:3b-instruct"
+  output_dir: "data/finetune/models/ict-questions-lora"
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  epochs: 2
+  learning_rate: 0.0002
+  batch_size: 2
+  gradient_accumulation_steps: 8
+  max_seq_length: 2048
+
+translation:
+  provider: "google"         # google | local | off

@@ -5,6 +5,15 @@ __pycache__/
 # Dados locais do usuário
 backup/
 
+# Documentos brutos extraídos do zip (muito grandes para versionar)
+data/documents/raw/
+
 # Artefatos
 *.docx
 debug_*.txt
+
+# Banco vetorial e caches (regeneráveis via pipeline/)
+data/vectorstore/
+data/cache/
+data/finetune/models/
+__pypache__/

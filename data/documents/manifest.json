@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-17T16:47:46",
+  "source_root": "data/documents/raw",
+  "documents": 36,
+  "total_pages": 5904,
+  "total_chars": 5149079,
+  "languages": {
+    "pt": 2,
+    "en": 34
+  },
+  "duplicates": [
+    {
+      "kept": "Huawei/OpenGaussLabGuide.pdf",
+      "duplicate": "Huawei/d873cfc24b9111eda6fdfa163eae5130_HCIA-openGauss V1.0 Lab Environment Setup Guide on HUAWEI CLOUD.pdf"
+    },
+    {
+      "kept": "Huawei/OpenEulerLabGuide.pdf",
+      "duplicate": "Huawei/ec5c75d44eb611edb4bbfa163eae5130_HCIA-openEuler Lab Guide (For Trainees).pdf"
+    }
+  ]
+}

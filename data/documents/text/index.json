@@ -1,0 +1,554 @@
+[
+ {
+  "doc_id": "01-getting-started-with-openeuler",
+  "title": "01 Getting Started with openEuler",
+  "source_file": "Huawei/01 Getting Started with openEuler.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "lab",
+   "usuarios"
+  ],
+  "pages": 30,
+  "chars": 13868,
+  "file": "01-getting-started-with-openeuler.json"
+ },
+ {
+  "doc_id": "02-cli-basics",
+  "title": "02 CLI Basics",
+  "source_file": "Huawei/02 CLI Basics.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "cli",
+   "usuarios"
+  ],
+  "pages": 65,
+  "chars": 34246,
+  "file": "02-cli-basics.json"
+ },
+ {
+  "doc_id": "03-text-editors-and-text-processing",
+  "title": "03 Text Editors and Text Processing",
+  "source_file": "Huawei/03 Text Editors and Text Processing.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "cli",
+   "usuarios"
+  ],
+  "pages": 44,
+  "chars": 20175,
+  "file": "03-text-editors-and-text-processing.json"
+ },
+ {
+  "doc_id": "04-user-and-permission-management",
+  "title": "04 User and Permission Management",
+  "source_file": "Huawei/04 User and Permission Management.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "usuarios"
+  ],
+  "pages": 79,
+  "chars": 39503,
+  "file": "04-user-and-permission-management.json"
+ },
+ {
+  "doc_id": "05-software-installation-and-service-management",
+  "title": "05 Software Installation and Service Management",
+  "source_file": "Huawei/05 Software Installation and Service Management.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler"
+  ],
+  "pages": 57,
+  "chars": 23996,
+  "file": "05-software-installation-and-service-management.json"
+ },
+ {
+  "doc_id": "06-file-system-and-storage-management",
+  "title": "06 File System and Storage Management",
+  "source_file": "Huawei/06 File System and Storage Management.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "armazenamento",
+   "rede",
+   "usuarios"
+  ],
+  "pages": 54,
+  "chars": 32620,
+  "file": "06-file-system-and-storage-management.json"
+ },
+ {
+  "doc_id": "07-system-management",
+  "title": "07 System Management",
+  "source_file": "Huawei/07 System Management.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "rede"
+  ],
+  "pages": 66,
+  "chars": 32906,
+  "file": "07-system-management.json"
+ },
+ {
+  "doc_id": "08-shell-scripts",
+  "title": "08 Shell Scripts",
+  "source_file": "Huawei/08 Shell Scripts.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "lab",
+   "cli",
+   "usuarios"
+  ],
+  "pages": 65,
+  "chars": 25811,
+  "file": "08-shell-scripts.json"
+ },
+ {
+  "doc_id": "09-samba-file-sharing-server-management",
+  "title": "09 Samba File Sharing Server Management",
+  "source_file": "Huawei/09 Samba File Sharing Server Management.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "samba",
+   "cli",
+   "rede",
+   "usuarios"
+  ],
+  "pages": 26,
+  "chars": 13012,
+  "file": "09-samba-file-sharing-server-management.json"
+ },
+ {
+  "doc_id": "revision-record",
+  "title": "Revision Record",
+  "source_file": "Huawei/HCIA-openEuler Lab Guide (For Trainees).pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "lab",
+   "hcia",
+   "usuarios"
+  ],
+  "pages": 147,
+  "chars": 178760,
+  "file": "revision-record.json"
+ },
+ {
+  "doc_id": "huawei-certification-openeuler-series-tutorials",
+  "title": "Huawei Certification openEuler Series Tutorials",
+  "source_file": "Huawei/HCIA-openEuler V1.0 Student Book-English.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "teoria",
+   "hcia",
+   "usuarios"
+  ],
+  "pages": 146,
+  "chars": 307767,
+  "file": "huawei-certification-openeuler-series-tutorials.json"
+ },
+ {
+  "doc_id": "introduction-to-kunpeng-computing",
+  "title": "Introduction to Kunpeng Computing",
+  "source_file": "Huawei/HCIP-Kunpeng Computing V1.0 Training Material.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "kunpeng",
+   "teoria",
+   "hcip"
+  ],
+  "pages": 350,
+  "chars": 185845,
+  "file": "introduction-to-kunpeng-computing.json"
+ },
+ {
+  "doc_id": "introdu-o-computa-o-kunpeng",
+  "title": "Introdução à computação Kunpeng",
+  "source_file": "Huawei/HCIP-Kunpeng_Computing_Training_Material_translate.pdf",
+  "kind": "pdf",
+  "language": "pt",
+  "tags": [
+   "kunpeng",
+   "traduzido",
+   "hcip"
+  ],
+  "pages": 350,
+  "chars": 208336,
+  "file": "introdu-o-computa-o-kunpeng.json"
+ },
+ {
+  "doc_id": "gerenciamento-de-servi-os-openeuler",
+  "title": "Gerenciamento de serviços openEuler",
+  "source_file": "Huawei/HCIP-OpenEuler_translate.pdf",
+  "kind": "pdf",
+  "language": "pt",
+  "tags": [
+   "openeuler",
+   "traduzido",
+   "hcip"
+  ],
+  "pages": 558,
+  "chars": 437402,
+  "file": "gerenciamento-de-servi-os-openeuler.json"
+ },
+ {
+  "doc_id": "openeuler-service-management",
+  "title": "openEuler Service Management",
+  "source_file": "Huawei/HCIP-openEuler V1.0 Training Material.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "teoria",
+   "hcip"
+  ],
+  "pages": 558,
+  "chars": 401633,
+  "file": "openeuler-service-management.json"
+ },
+ {
+  "doc_id": "chapter-1-opengauss-product-architecture",
+  "title": "Chapter 1 openGauss Product Architecture",
+  "source_file": "Huawei/HCIP-openGauss V1.0 Training Material.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "teoria",
+   "hcip",
+   "armazenamento",
+   "usuarios"
+  ],
+  "pages": 529,
+  "chars": 409257,
+  "file": "chapter-1-opengauss-product-architecture.json"
+ },
+ {
+  "doc_id": "iotlab-guide",
+  "title": "IOTLab Guide",
+  "source_file": "Huawei/IOTLab Guide.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "iot",
+   "lab",
+   "hcia",
+   "usuarios"
+  ],
+  "pages": 57,
+  "chars": 88511,
+  "file": "iotlab-guide.json"
+ },
+ {
+  "doc_id": "iottraining-material",
+  "title": "IOTTraining Material",
+  "source_file": "Huawei/IOTTraining Material.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "iot",
+   "lab",
+   "teoria",
+   "rede"
+  ],
+  "pages": 502,
+  "chars": 398643,
+  "file": "iottraining-material.json"
+ },
+ {
+  "doc_id": "openeulerdocumentation",
+  "title": "OpenEulerDocumentation",
+  "source_file": "Huawei/OpenEulerDocumentation.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "lab",
+   "documentacao",
+   "hcia",
+   "usuarios"
+  ],
+  "pages": 141,
+  "chars": 191374,
+  "file": "openeulerdocumentation.json"
+ },
+ {
+  "doc_id": "openeulerlabguide",
+  "title": "OpenEulerLabGuide",
+  "source_file": "Huawei/OpenEulerLabGuide.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "lab",
+   "hcia",
+   "usuarios"
+  ],
+  "pages": 140,
+  "chars": 179779,
+  "file": "openeulerlabguide.json"
+ },
+ {
+  "doc_id": "opengaussdocumentation",
+  "title": "OpenGaussDocumentation",
+  "source_file": "Huawei/OpenGaussDocumentation.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "documentacao",
+   "usuarios"
+  ],
+  "pages": 88,
+  "chars": 142028,
+  "file": "opengaussdocumentation.json"
+ },
+ {
+  "doc_id": "opengausslabguide",
+  "title": "OpenGaussLabGuide",
+  "source_file": "Huawei/OpenGaussLabGuide.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "lab",
+   "hcia",
+   "usuarios"
+  ],
+  "pages": 22,
+  "chars": 12555,
+  "file": "opengausslabguide.json"
+ },
+ {
+  "doc_id": "opengausstrainingmaterial",
+  "title": "OpenGaussTrainingMaterial",
+  "source_file": "Huawei/OpenGaussTrainingMaterial.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "armazenamento"
+  ],
+  "pages": 504,
+  "chars": 349673,
+  "file": "opengausstrainingmaterial.json"
+ },
+ {
+  "doc_id": "huawei-opengauss-certification-course-outline",
+  "title": "Huawei openGauss Certification Course Outline",
+  "source_file": "Huawei/_unzip_HCIA-openGauss V1.0 Training Material/HCIA-openGauss V1.0 Course Outline.docx",
+  "kind": "docx",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "kunpeng",
+   "hcia",
+   "rede",
+   "usuarios"
+  ],
+  "pages": 1,
+  "chars": 2610,
+  "file": "huawei-opengauss-certification-course-outline.json"
+ },
+ {
+  "doc_id": "huawei-hcia-certification-training",
+  "title": "Huawei HCIA Certification Training",
+  "source_file": "Huawei/_unzip_HCIA-openGauss V1.0 Training Material/HCIA-openGauss V1.0 Lab Environment Setup Guide on HUAWEI CLOUD.docx",
+  "kind": "docx",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "lab",
+   "hcia",
+   "hcip"
+  ],
+  "pages": 5,
+  "chars": 11728,
+  "file": "huawei-hcia-certification-training.json"
+ },
+ {
+  "doc_id": "huawei-hcia-certification-training",
+  "title": "Huawei HCIA Certification Training",
+  "source_file": "Huawei/_unzip_HCIA-openGauss V1.0 Training Material/HCIA-openGauss V1.0 Lab Guide.docx",
+  "kind": "docx",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "lab",
+   "hcia",
+   "hcip"
+  ],
+  "pages": 144,
+  "chars": 206627,
+  "file": "huawei-hcia-certification-training-2.json"
+ },
+ {
+  "doc_id": "01-opengauss-overview",
+  "title": "01 openGauss Overview",
+  "source_file": "Huawei/_unzip_HCIA-openGauss V1.0 Training Material/HCIA-openGauss V1.0 Training Material（PPT）/01 openGauss Overview.pptx",
+  "kind": "pptx",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "armazenamento",
+   "rede",
+   "usuarios"
+  ],
+  "pages": 49,
+  "chars": 53730,
+  "file": "01-opengauss-overview.json"
+ },
+ {
+  "doc_id": "02-database-installation-and-deployment",
+  "title": "02 Database Installation and Deployment",
+  "source_file": "Huawei/_unzip_HCIA-openGauss V1.0 Training Material/HCIA-openGauss V1.0 Training Material（PPT）/02 Database Installation and Deployment.pptx",
+  "kind": "pptx",
+  "language": "en",
+  "tags": [
+   "opengauss"
+  ],
+  "pages": 71,
+  "chars": 55188,
+  "file": "02-database-installation-and-deployment.json"
+ },
+ {
+  "doc_id": "03-opengauss-architecture-and-key-features",
+  "title": "03 openGauss Architecture and Key Features",
+  "source_file": "Huawei/_unzip_HCIA-openGauss V1.0 Training Material/HCIA-openGauss V1.0 Training Material（PPT）/03 openGauss Architecture and Key Features.pptx",
+  "kind": "pptx",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "cli",
+   "armazenamento",
+   "rede"
+  ],
+  "pages": 93,
+  "chars": 87502,
+  "file": "03-opengauss-architecture-and-key-features.json"
+ },
+ {
+  "doc_id": "04-database-and-object-management",
+  "title": "04 Database and Object Management",
+  "source_file": "Huawei/_unzip_HCIA-openGauss V1.0 Training Material/HCIA-openGauss V1.0 Training Material（PPT）/04 Database and Object Management.pptx",
+  "kind": "pptx",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "armazenamento"
+  ],
+  "pages": 37,
+  "chars": 41833,
+  "file": "04-database-and-object-management.json"
+ },
+ {
+  "doc_id": "05-sql-basics",
+  "title": "05 SQL Basics",
+  "source_file": "Huawei/_unzip_HCIA-openGauss V1.0 Training Material/HCIA-openGauss V1.0 Training Material（PPT）/05 SQL Basics.pptx",
+  "kind": "pptx",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "cli"
+  ],
+  "pages": 79,
+  "chars": 66507,
+  "file": "05-sql-basics.json"
+ },
+ {
+  "doc_id": "06-gaussdb-for-opengauss",
+  "title": "06 GaussDB(for openGauss)",
+  "source_file": "Huawei/_unzip_HCIA-openGauss V1.0 Training Material/HCIA-openGauss V1.0 Training Material（PPT）/06 GaussDB(for openGauss).pptx",
+  "kind": "pptx",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "lab",
+   "rede"
+  ],
+  "pages": 39,
+  "chars": 37864,
+  "file": "06-gaussdb-for-opengauss.json"
+ },
+ {
+  "doc_id": "01-opengauss-overview",
+  "title": "01 openGauss Overview",
+  "source_file": "Huawei/b2237a51fd75494db66bb5c77eb0afe7_HCIA-openGaussV1.0TrainingMaterials.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "hcia",
+   "armazenamento"
+  ],
+  "pages": 504,
+  "chars": 348997,
+  "file": "01-opengauss-overview-2.json"
+ },
+ {
+  "doc_id": "huawei-openeuler-training-courses",
+  "title": "Huawei openEuler Training Courses",
+  "source_file": "Huawei/bdfde5564eb611edb4b3fa163eae5130_HCIA-openEuler Lab Environment Setup Guide - Server Edition.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "openeuler",
+   "lab",
+   "hcia",
+   "usuarios"
+  ],
+  "pages": 28,
+  "chars": 22263,
+  "file": "huawei-openeuler-training-courses.json"
+ },
+ {
+  "doc_id": "huawei-hcia-certification-training",
+  "title": "Huawei HCIA Certification Training",
+  "source_file": "Huawei/d4d99fa1467147e8949768f403d96fec_HCIA-openGaussV1.0LabGuide.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "lab",
+   "hcia",
+   "usuarios"
+  ],
+  "pages": 138,
+  "chars": 243138,
+  "file": "huawei-hcia-certification-training-3.json"
+ },
+ {
+  "doc_id": "huawei-hcia-certification-training",
+  "title": "Huawei HCIA Certification Training",
+  "source_file": "Huawei/ed3182064b9111eda70afa163eae5130_HCIA-openGauss V1.0 Lab Guide.pdf",
+  "kind": "pdf",
+  "language": "en",
+  "tags": [
+   "opengauss",
+   "lab",
+   "hcia",
+   "usuarios"
+  ],
+  "pages": 138,
+  "chars": 243392,
+  "file": "huawei-hcia-certification-training-4.json"
+ }
+]

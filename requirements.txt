@@ -1,2 +1,14 @@
 customtkinter==6.0.0
 deep-translator==1.11.4
+numpy>=1.24
+PyYAML>=6.0
+requests>=2.28
+python-docx>=1.1
+sentence-transformers>=2.7
+
+# Desenvolvimento e testes
+pytest>=7.4
+
+# Opcional — apenas para o treino LoRA em máquina com GPU:
+#   torch (já instalado como dependência do sentence-transformers)
+#   peft datasets trl accelerate unsloth

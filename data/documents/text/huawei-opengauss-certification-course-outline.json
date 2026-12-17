@@ -1,0 +1,23 @@
+{
+ "doc_id": "huawei-opengauss-certification-course-outline",
+ "title": "Huawei openGauss Certification Course Outline",
+ "source_file": "Huawei/_unzip_HCIA-openGauss V1.0 Training Material/HCIA-openGauss V1.0 Course Outline.docx",
+ "kind": "docx",
+ "language": "en",
+ "tags": [
+  "opengauss",
+  "kunpeng",
+  "hcia",
+  "rede",
+  "usuarios"
+ ],
+ "pages": [
+  "Huawei openGauss Certification Course Outline\nHuawei Technologies Co., Ltd.\nMay 2022\nCopyright Statement\nCopyright © Huawei Technologies Co., Ltd. 2022. All rights reserved.\nNo part of this document may be reproduced or transmitted in any form or by any means without prior written consent of Huawei Technologies Co., Ltd.\nAll materials provided in the course are distributed to only authorized organizations or individuals for training purposes.\nWithout permission, any authorized organization or individual shall not partially or completely extract or copy the content of the authorized course solution or spread it in any form.\nTrademarks and Permissions\n, HUAWEI, Huawei, and  are trademarks or registered trademarks of Huawei Technologies Co., Ltd.\nAll other trademarks, product names, service names, and company names mentioned in this document are the property of their respective holders.\nHCIA-openGauss Training Schedule\nTheory Training Content\nExperiment Training Content\nNo. | Chapter | Credit Hour | Content\n1 | openGauss Overview | 4 | Database overview\nIntroduction to openGauss\nTechnical specifications\nBasic functions\n2 | Database Installation and Deployment | 2 | Database installation\nConnection and authentication\nopenGauss tools\nDatabase uninstallation\n3 | openGauss Architecture and Key Features | 8 | System architecture\nDeployment solution\nTypical networking\nInnovative architecture based on Kunpeng and Ascend\nKey features\n4 | Database and Object Management | 4 | Logical architecture\nStorage engine selection\nTablespace creation and management\nUsers and roles\nSystem catalogs and system views\nData import and export\n5 | SQL Basics | 4 | SQL syntax quick start\nSQL syntax classification\nOperators and common functions\n6 | GaussDB(for openGauss) | 3 | Introduction to GaussDB(for openGauss)\nEnterprise-level features\nComprehensive tools and service-oriented capabilities\nNo. | Chapter | Credit Hour | Content\n1 | openGauss Installation and Operation | 3 | Database installation\nDatabase connection — gsql\nDatabase tool usage\n2 | Database and Object Management | 4 | Tablespace creation\nDatabase creation\nManagement and creation of row-store tables and column-store tables\nUser, role, and permission configuration\n3 | Basic SQL Syntax Experiment | 4 | Data query\nData update\nData definition\nCommon functions and operators\n4 | GaussDB(for openGauss) | 2 | GaussDB(for openGauss) instance purchase\nDAS usage\n5 | Comprehensive Experiment of Database Application Development | 4 | Financial data model\nCreation and management of database objects and users\nData insertion, update, and deletion"
+ ],
+ "sections": [],
+ "meta": {
+  "sha1": "9652d72c63f91a521090a4e1ef2749cb3c3d5c86",
+  "size_bytes": 633816,
+  "page_count": 1
+ }
+}

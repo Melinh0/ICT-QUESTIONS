@@ -52,6 +52,32 @@ ollama serve                                        # se ainda não estiver roda
 - `model.temperature`: 0.2 mantém explicações fiéis ao contexto.
 - `model.num_ctx`: modelo 3B em CPU — 8192 já é pesado; 4096 acelera.
 
+## Embeddings: dois provedores
+
+`model.embedding_provider` escolhe o backend usado **tanto para construir o
+índice quanto para consultá-lo** (trocar de provedor exige reconstruir):
+
+| provedor | modelo | velocidade (CPU) | quando usar |
+| --- | --- | --- | --- |
+| `sentence` (padrão) | `paraphrase-multilingual-MiniLM-L12-v2` (384 dims) | ~4600 textos/s | padrão: rápido, multilíngue, sem custo de RAM extra |
+| `ollama` | `nomic-embed-text` (768 dims) | ~8 s por texto | quando já se usa o Ollama e se prefere não instalar torch |
+
+Construção do índice leva ~1 min com `sentence` e ~40 min com `ollama` nesta
+máquina (28 núcleos, sem GPU). O índice guarda o modelo usado em `index.json`.
+
+## Geração de texto: o que esperar em CPU
+
+`qwen2.5:3b-instruct` gera ~10 tokens/s nesta máquina. Uma resposta completa
+com contexto RAG leva 40–80 s na primeira chamada; a partir da segunda, o cache
+semântico (CAG) devolve em milissegundos. Para tornar a leitura confortável, a
+interface usa streaming.
+
+## Fine-tuning: custo real da augmentação
+
+`build_finetune_dataset` chama o modelo local uma vez por questão/tarefa. Cada
+chamada leva ~40–80 s, então use `--augment-limit` pequeno (10–30) ou
+`--no-augment` (apenas explicações curadas, instantâneo).
+
 ## Verificação rápida de saúde
 
 ```bash

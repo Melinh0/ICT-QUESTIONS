@@ -1,8 +1,8 @@
 {
  "meta": {
   "nodes": 738,
-  "edges": 108,
-  "created": "2026-12-17T17:59:16"
+  "edges": 107,
+  "created": "2026-12-17T18:26:42"
  },
  "nodes": {
   "kernel": {
@@ -1834,7 +1834,7 @@
     "05-software-installation-and-service-management",
     "huawei-certification-openeuler-series-tutorials"
    ],
-   "mentions": 40
+   "mentions": 14
   },
   "name_service": {
    "name": "name.service",
@@ -8216,18 +8216,6 @@
    "evidence": "dnf group install group_name",
    "doc_id": "05-software-installation-and-service-management",
    "page": 27,
-   "docs": [
-    "05-software-installation-and-service-management",
-    "huawei-certification-openeuler-series-tutorials"
-   ]
-  },
-  {
-   "source": "systemctl",
-   "relation": "manages",
-   "target": "name",
-   "evidence": "systemctl status name.service",
-   "doc_id": "05-software-installation-and-service-management",
-   "page": 48,
    "docs": [
     "05-software-installation-and-service-management",
     "huawei-certification-openeuler-series-tutorials"

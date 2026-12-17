@@ -1,10 +1,10 @@
 {
-  "train": 661,
-  "val": 34,
-  "total": 695,
+  "train": 689,
+  "val": 36,
+  "total": 725,
   "sources": {
     "curated": 695,
-    "generated": 0
+    "generated": 30
   },
   "files": {
     "train": "/home/yago/ICT-QUESTIONS/data/finetune/sft_dataset.train.jsonl",

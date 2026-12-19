@@ -9,6 +9,11 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 from core.config import Settings
 from core.models import Question
+from core.translation import (
+    TRANSLATION_SYSTEM_PROMPT,
+    TranslationService,
+    build_translation_user_message,
+)
 
 from .prompts import format_question, format_context, system_prompt
 from .rag import RAGPipeline
@@ -35,12 +40,16 @@ class SFTExample:
     output: str
     source: str = "curated"
     meta: Dict[str, Any] = field(default_factory=dict)
+    system: str = ""
 
     def to_messages(self, system: str) -> dict:
+        user = "\n\n".join(
+            part for part in (self.instruction, self.input) if part
+        )
         return {
             "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": f"{self.instruction}\n\n{self.input}"},
+                {"role": "system", "content": self.system or system},
+                {"role": "user", "content": user},
                 {"role": "assistant", "content": self.output},
             ],
             "source": self.source,
@@ -159,8 +168,8 @@ def write_dataset(
         "val": len(val_items),
         "total": len(items),
         "sources": {
-            "curated": sum(1 for e in items if e.source == "curated"),
-            "generated": sum(1 for e in items if e.source == "generated"),
+            source: sum(1 for e in items if e.source == source)
+            for source in sorted({e.source for e in items})
         },
         "files": {
             "train": str(train_path),
@@ -171,6 +180,51 @@ def write_dataset(
         json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     return stats
+
+def translation_examples(
+    questions: Sequence[Question],
+    service: TranslationService,
+    target: str = "pt",
+    limit: int = 0,
+    cache_only: bool = False,
+) -> List[SFTExample]:
+    examples: List[SFTExample] = []
+    selected = list(questions)[:limit] if limit else list(questions)
+    for question in selected:
+        try:
+            if cache_only:
+                payload = service.cached(question, target)
+                if not payload:
+                    continue
+                context = service.prepare(question, target)
+            else:
+                payload = service.translate(question, target)
+                context = service.prepare(question, target)
+        except Exception:
+            continue
+        if not context.pieces or not payload:
+            continue
+        translated = {
+            "statement": payload.get("statement", ""),
+            "alternatives": payload.get("alternatives", {}),
+            "explanation": payload.get("explanation", ""),
+        }
+        if target == "pt" and not translated["statement"]:
+            continue
+        if target == "en" and not translated["explanation"]:
+            continue
+        examples.append(
+            SFTExample(
+                instruction="",
+                input=build_translation_user_message(context, target),
+                output=json.dumps(translated, ensure_ascii=False, indent=1),
+                source="translation",
+                meta={"question_id": question.id, "task": "translate"},
+                system=TRANSLATION_SYSTEM_PROMPT,
+            )
+        )
+    return examples
+
 
 def build_dataset(
     settings: Settings,

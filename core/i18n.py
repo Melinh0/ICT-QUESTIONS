@@ -81,6 +81,9 @@ UI = {
         "m_ai_toggle": "Enable local AI",
         "m_ai_reprocess": "Rebuild AI context for this question",
         "m_ai_ingest": "Rebuild knowledge base (documents)",
+        "m_precompute_translations": "Precompute translations (cache)",
+        "precompute_started": "Precomputing translations…",
+        "precompute_done": "Translations cached: {n} questions.",
         "tab_explanation": "Explanation",
         "tab_ai": "AI tutor",
         "tab_details": "Details",
@@ -122,6 +125,36 @@ UI = {
         "details_weight": "Weight",
         "ingest_running": "Rebuilding knowledge base — this may take a few minutes…",
         "ingest_done": "Knowledge base rebuilt: {docs} documents, {chunks} chunks.",
+        "translate": "Translate",
+        "original": "Original",
+        "translation_done_local": "Translated · local LLM",
+        "translation_done_google": "Translated · Google",
+        "translation_failed": "Translation failed",
+        "ai_panel": "AI Tutor",
+        "ai_show": "Show AI",
+        "ai_hide": "Hide AI",
+        "ai_busy": "generating…",
+        "m_ai_help": "How to use the local AI…",
+        "ai_help_title": "Local AI tutor",
+        "ai_help_body": (
+            "1. Install Ollama: https://ollama.com\n"
+            "2. Start the server:  ollama serve\n"
+            "3. Pull the model:  ollama pull qwen2.5:3b-instruct\n"
+            "4. Build the knowledge base:\n"
+            "   python -m pipeline.extract_documents\n"
+            "   python -m pipeline.build_vectorstore\n"
+            "   python -m pipeline.build_kgraph\n"
+            "   python -m pipeline.precompute_cache\n"
+            "5. Open the AI panel on the right side and use a quick action "
+            "or type your own question about the current question."
+        ),
+        "ai_help_test": "Test connection",
+        "ai_help_ok": "Model online: {model}",
+        "ai_help_fail": "Model unavailable. Follow the steps above.",
+        "settings_translation": "Translation",
+        "settings_use_local": "Translate with local LLM",
+        "settings_smart_terms": "Preserve technical terms",
+        "settings_auto_translate": "Auto-translate questions",
     },
     "portuguese": {
         "title": "Questões de Estudo — HCIA Computing",
@@ -203,6 +236,9 @@ UI = {
         "m_ai_toggle": "Ativar IA local",
         "m_ai_reprocess": "Refazer contexto de IA desta questão",
         "m_ai_ingest": "Reconstruir base de conhecimento (documentos)",
+        "m_precompute_translations": "Pré-computar traduções (cache)",
+        "precompute_started": "Pré-computando traduções…",
+        "precompute_done": "Traduções em cache: {n} questões.",
         "tab_explanation": "Explicação",
         "tab_ai": "Tutor IA",
         "tab_details": "Detalhes",
@@ -244,6 +280,36 @@ UI = {
         "details_weight": "Peso",
         "ingest_running": "Reconstruindo a base de conhecimento — pode levar alguns minutos…",
         "ingest_done": "Base de conhecimento reconstruída: {docs} documentos, {chunks} chunks.",
+        "translate": "Traduzir",
+        "original": "Original",
+        "translation_done_local": "Traduzido · LLM local",
+        "translation_done_google": "Traduzido · Google",
+        "translation_failed": "Falha na tradução",
+        "ai_panel": "Tutor IA",
+        "ai_show": "Mostrar IA",
+        "ai_hide": "Ocultar IA",
+        "ai_busy": "gerando…",
+        "m_ai_help": "Como usar a IA local…",
+        "ai_help_title": "Tutor IA local",
+        "ai_help_body": (
+            "1. Instale o Ollama: https://ollama.com\n"
+            "2. Inicie o servidor:  ollama serve\n"
+            "3. Baixe o modelo:  ollama pull qwen2.5:3b-instruct\n"
+            "4. Construa a base de conhecimento:\n"
+            "   python -m pipeline.extract_documents\n"
+            "   python -m pipeline.build_vectorstore\n"
+            "   python -m pipeline.build_kgraph\n"
+            "   python -m pipeline.precompute_cache\n"
+            "5. Abra o painel de IA à direita e use uma ação rápida "
+            "ou digite sua própria pergunta sobre a questão atual."
+        ),
+        "ai_help_test": "Testar conexão",
+        "ai_help_ok": "Modelo online: {model}",
+        "ai_help_fail": "Modelo indisponível. Siga os passos acima.",
+        "settings_translation": "Tradução",
+        "settings_use_local": "Traduzir com LLM local",
+        "settings_smart_terms": "Preservar termos técnicos",
+        "settings_auto_translate": "Traduzir automaticamente",
     },
 }
 

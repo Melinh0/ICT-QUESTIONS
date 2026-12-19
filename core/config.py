@@ -80,6 +80,7 @@ DEFAULTS: Dict[str, Any] = {
     },
     "finetune": {
         "dataset": "data/finetune/sft_dataset.jsonl",
+        "translation_dataset": "data/finetune/translation_dataset.jsonl",
         "base_model": "qwen2.5:3b-instruct",
         "output_dir": "data/finetune/models/ict-questions-lora",
         "lora_r": 16,
@@ -93,6 +94,11 @@ DEFAULTS: Dict[str, Any] = {
     },
     "translation": {
         "provider": "google",
+        "use_local_llm": True,
+        "smart_terms": True,
+        "auto": True,
+        "precompute_limit": 100,
+        "cache": "data/cache/translations.json",
     },
 }
 

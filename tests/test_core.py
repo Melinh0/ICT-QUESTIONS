@@ -207,8 +207,11 @@ def test_response_cache_requires_model():
         cache = ResponseCache(
             Path(tmp) / "c.sqlite", client=None, enabled=False
         )
-        assert cache.lookup("ola") is None
-        assert cache.stats()["entries"] == 0
+        try:
+            assert cache.lookup("ola") is None
+            assert cache.stats()["entries"] == 0
+        finally:
+            cache.close()
 
 if __name__ == "__main__":
     failures = 0

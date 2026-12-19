@@ -36,6 +36,7 @@ ollama serve                                   # se ainda não estiver rodando
 .venv/bin/python -m pipeline.build_vectorstore      # embeddings -> banco vetorial
 .venv/bin/python -m pipeline.build_kgraph           # grafo de conhecimento
 .venv/bin/python -m pipeline.precompute_cache       # contexto de cada questão
+.venv/bin/python -m pipeline.precompute_translations # cache de tradu??es (CAG/RAG/KAG)
 
 .venv/bin/python app.py                           # abre a interface
 ```
@@ -110,6 +111,7 @@ ficam em **Tutor IA → Configurações do modelo** e são salvas em
 
 ```bash
 python -m pipeline.build_finetune_dataset --augment-limit 200
+python -m pipeline.build_translation_dataset --limit 200   # SFT de tradu??o (RAG/KAG/CAG)
 python -m pipeline.train_lora --dry-run     # gera o Modelfile
 python -m pipeline.train_lora               # treina
 ollama create ict-questions -f data/finetune/Modelfile

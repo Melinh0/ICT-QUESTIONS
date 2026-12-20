@@ -96,7 +96,8 @@ def check(settings) -> dict:
             f"{health.get('precomputed_questions', 0)} questões",
         )
     except Exception as error:  # noqa: BLE001
-        record("camada de IA", False, str(error))
+        detail = str(error).strip() or repr(error)
+        record("camada de IA", False, f"{type(error).__name__}: {detail}")
 
     return report
 

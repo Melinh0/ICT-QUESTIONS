@@ -40,8 +40,17 @@ class OllamaClient:
             return []
 
     def has_model(self, name: str) -> bool:
-        return any(model.split(":")[0] == name.split(":")[0]
-                   for model in self.list_models())
+        wanted = self._model_key(name)
+        return any(
+            self._model_key(model) == wanted for model in self.list_models()
+        )
+
+    @staticmethod
+    def _model_key(name: str) -> str:
+        base = name.strip()
+        if base.endswith(":latest"):
+            base = base[: -len(":latest")]
+        return base
 
     def chat(
         self,

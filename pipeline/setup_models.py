@@ -39,8 +39,7 @@ def main(argv=None) -> int:
         client.embedding_model,
     ]
     missing = [
-        model for model in configured
-        if model.split(":")[0] not in {m.split(":")[0] for m in installed}
+        model for model in configured if not client.has_model(model)
     ]
     if not missing:
         print("todos os modelos configurados estão disponíveis")

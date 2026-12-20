@@ -213,6 +213,23 @@ def test_response_cache_requires_model():
         finally:
             cache.close()
 
+def test_has_model_requires_exact_tag():
+    from ai.ollama_client import OllamaClient
+
+    client = OllamaClient()
+    client.list_models = lambda: [
+        "qwen2.5:0.5b",
+        "nomic-embed-text:latest",
+        "llama3.1:8b",
+    ]
+    assert client.has_model("qwen2.5:0.5b")
+    assert client.has_model("qwen2.5:0.5b:latest")
+    assert client.has_model("nomic-embed-text")
+    assert client.has_model("nomic-embed-text:latest")
+    assert client.has_model("llama3.1:8b")
+    assert not client.has_model("qwen2.5:3b-instruct")
+    assert not client.has_model("qwen2.5")
+
 if __name__ == "__main__":
     failures = 0
     for name, function in sorted(globals().items()):

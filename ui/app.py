@@ -90,7 +90,7 @@ class StudyApp:
                     chat_model=str(
                         self.settings.get("model.chat_model", "qwen2.5:3b-instruct")
                     ),
-                    timeout=int(self.settings.get("model.request_timeout", 180)),
+                    timeout=int(self.settings.get("model.timeout", 180)),
                 )
             except Exception:
                 translation_client = None

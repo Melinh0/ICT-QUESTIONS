@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import threading
+import time
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional
 
@@ -17,6 +18,9 @@ try:
     from deep_translator import GoogleTranslator
 except Exception:
     GoogleTranslator = None
+
+GOOGLE_MAX_RPS = 4.0
+_GOOGLE_SLOTS = {"lock": threading.Lock(), "next_at": 0.0}
 
 BACKTICK_RE = re.compile(r"`([^`]+)`")
 PATH_RE = re.compile(
@@ -352,17 +356,40 @@ class TranslationService:
         result: Dict[str, Any] = {}
         statement = pieces.get("statement")
         if statement:
-            result["statement"] = translator.translate(statement[:4500])
+            result["statement"] = self._google_call(translator, statement[:4500])
         alternatives = pieces.get("alternatives")
         if alternatives:
             result["alternatives"] = {
-                letter: translator.translate(text[:1500])
+                letter: self._google_call(translator, text[:1500])
                 for letter, text in alternatives.items()
             }
         explanation = pieces.get("explanation")
         if explanation:
-            result["explanation"] = translator.translate(explanation[:4500])
+            result["explanation"] = self._google_call(translator, explanation[:4500])
         return result
+
+    @classmethod
+    def _google_call(cls, translator, text: str) -> str:
+        last_error: Optional[Exception] = None
+        for attempt in range(3):
+            cls._wait_google_slot()
+            try:
+                return translator.translate(text)
+            except Exception as error:
+                last_error = error
+                time.sleep(1.5 * (attempt + 1))
+        raise last_error if last_error else RuntimeError("falha na tradução Google")
+
+    @classmethod
+    def _wait_google_slot(cls) -> None:
+        with _GOOGLE_SLOTS["lock"]:
+            now = time.monotonic()
+            wait = _GOOGLE_SLOTS["next_at"] - now
+            _GOOGLE_SLOTS["next_at"] = max(now, _GOOGLE_SLOTS["next_at"]) + (
+                1.0 / GOOGLE_MAX_RPS
+            )
+        if wait > 0:
+            time.sleep(wait)
 
 
 def build_translation_user_message(context: TranslationContext, target: str) -> str:

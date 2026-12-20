@@ -122,7 +122,7 @@ class StudyApp:
             return True
         except (FileNotFoundError, ValueError) as error:
             message = str(error) or f"Nenhuma questão encontrada em {self.store.questions_path}"
-            messagebox.showerror("Erro", message)
+            messagebox.showerror(self.t("error"), message)
             return False
 
     def _init_ai(self) -> None:
@@ -172,7 +172,7 @@ class StudyApp:
         return "pt" if self.current_language == "portuguese" else "en"
 
     def _build_menu(self):
-        self.menubar = tk.Menu(self.root)
+        self.menubar = tk.Menu(self.root, tearoff=0)
 
         self.menu_file = tk.Menu(self.menubar, tearoff=0)
         self.menu_file.add_command(label="Backup", command=self.manual_backup)
@@ -427,6 +427,11 @@ class StudyApp:
         self.menu_theme.entryconfig(1, label=self.t("m_dark"))
         self.menu_lang.entryconfig(0, label="English")
         self.menu_lang.entryconfig(1, label="Português")
+        for index, key in enumerate(
+            ("menu_file", "menu_study", "menu_edit", "menu_theme",
+             "menu_lang", "menu_ai")
+        ):
+            self.menubar.entryconfig(index, label=self.t(key))
         self.menu_ai.entryconfig(0, label=self.t("m_ai_toggle"))
         self.menu_ai.entryconfig(1, label=self.t("m_ai_settings"))
         self.menu_ai.entryconfig(2, label=self.t("m_ai_help"))
@@ -492,7 +497,7 @@ class StudyApp:
 
     def manual_backup(self):
         self.save_backup()
-        messagebox.showinfo("Backup", self.t("backup_saved"))
+        messagebox.showinfo(self.t("backup_title"), self.t("backup_saved"))
 
     def calculate_performance_from_backup(self):
         try:
@@ -500,7 +505,7 @@ class StudyApp:
             self.performance = performance
             self.update_performance_display()
         except Exception as error:
-            print(f"Erro ao calcular desempenho: {error}")
+            print(f"[app] erro ao calcular desempenho: {error}")
 
     def select_alternative(self, letter: str):
         if not self.questions:
@@ -726,10 +731,16 @@ class StudyApp:
         self.question_card.set_translation_status(self.t("translating"), True)
 
         def done(payload: dict):
-            self.root.after(0, lambda: self._translation_done(seq, index, payload))
+            self.ai_queue.put(
+                ("translation", {"type": "translation_done", "seq": seq,
+                                 "index": index, "payload": payload})
+            )
 
         def fail(error: Exception):
-            self.root.after(0, lambda: self._translation_failed(seq, error))
+            self.ai_queue.put(
+                ("translation", {"type": "translation_error", "seq": seq,
+                                 "error": str(error)})
+            )
 
         self.translations.translate_async(
             question, target, done, fail, force=force
@@ -744,7 +755,7 @@ class StudyApp:
             if self.answer_revealed:
                 self._render_answer()
 
-    def _translation_failed(self, seq: int, error: Exception):
+    def _translation_failed(self, seq: int, error: str):
         if seq != self._translation_seq:
             return
         self.question_card.set_translation_status(self.t("translation_failed"), False)
@@ -980,6 +991,14 @@ class StudyApp:
                 self.ai_streaming = False
                 self._refresh_ai_buttons()
                 self._refresh_ai_status()
+        elif kind == "translation_done":
+            self._translation_done(event.get("seq", -1), event.get("index", -1),
+                                   event.get("payload") or {})
+        elif kind == "translation_error":
+            self._translation_failed(event.get("seq", -1),
+                                     event.get("error", ""))
+        elif kind == "precompute_done":
+            self._precompute_done(event.get("count", 0), event.get("target", "pt"))
 
     def _render_ai_result(self, event: dict):
         text = event.get("text") or ""
@@ -1014,7 +1033,10 @@ class StudyApp:
                     done += 1
                 except Exception as error:
                     print(f"[traducao] {error}")
-            self.root.after(0, lambda: self._precompute_done(done, target))
+            self.ai_queue.put(
+                ("translation", {"type": "precompute_done", "count": done,
+                                 "target": target})
+            )
 
         import threading
 
@@ -1038,7 +1060,7 @@ class StudyApp:
         if not self.pipeline.is_ready():
             messagebox.showinfo(
                 self.t("menu_ai"),
-                "Banco vetorial ausente. Rode: python -m pipeline.build_vectorstore",
+                self.t("vectorstore_missing"),
             )
             return
         self.ai_panel.set_status(self.t("ingest_running"), "busy")
@@ -1074,7 +1096,8 @@ class StudyApp:
             "details_answer": question.correct_answer or self.t("no_answer"),
             "details_weight": question.weight,
             "details_modified": (
-                "sim" if question != self._original_by_index() else "não"
+                self.t("yes") if question != self._original_by_index()
+                else self.t("no")
             ),
         }
         self.answer_panel.details.set_values(values)

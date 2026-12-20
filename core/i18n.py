@@ -120,6 +120,9 @@ UI = {
         "details_track": "Track",
         "details_answer": "Correct answer",
         "details_modified": "Edited",
+        "yes": "yes",
+        "no": "no",
+        "backup_title": "Backup",
         "details_sources": "Retrieved document chunks",
         "details_entities": "Related concepts (knowledge graph)",
         "details_weight": "Weight",
@@ -155,6 +158,14 @@ UI = {
         "settings_use_local": "Translate with local LLM",
         "settings_smart_terms": "Preserve technical terms",
         "settings_auto_translate": "Auto-translate questions",
+        "vectorstore_missing": "Vector store missing. Run: python -m pipeline.build_vectorstore",
+        "ingest_howto": (
+            "Use the pipelines:\n"
+            "python -m pipeline.extract_documents\n"
+            "python -m pipeline.build_vectorstore\n"
+            "python -m pipeline.build_kgraph\n"
+            "python -m pipeline.precompute_cache"
+        ),
     },
     "portuguese": {
         "title": "Questões de Estudo — HCIA Computing",
@@ -275,6 +286,9 @@ UI = {
         "details_track": "Trilha",
         "details_answer": "Gabarito",
         "details_modified": "Editada",
+        "yes": "sim",
+        "no": "não",
+        "backup_title": "Backup",
         "details_sources": "Trechos de documentos recuperados",
         "details_entities": "Conceitos relacionados (grafo)",
         "details_weight": "Peso",
@@ -310,6 +324,14 @@ UI = {
         "settings_use_local": "Traduzir com LLM local",
         "settings_smart_terms": "Preservar termos técnicos",
         "settings_auto_translate": "Traduzir automaticamente",
+        "vectorstore_missing": "Banco vetorial ausente. Rode: python -m pipeline.build_vectorstore",
+        "ingest_howto": (
+            "Use os pipelines:\n"
+            "python -m pipeline.extract_documents\n"
+            "python -m pipeline.build_vectorstore\n"
+            "python -m pipeline.build_kgraph\n"
+            "python -m pipeline.precompute_cache"
+        ),
     },
 }
 

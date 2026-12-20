@@ -386,11 +386,4 @@ def edit_explanation(app: "StudyApp"):
 
 
 def manual_ingest(app: "StudyApp"):
-    messagebox.showinfo(
-        app.t("menu_ai"),
-        "Use os pipelines:\n"
-        "python -m pipeline.extract_documents\n"
-        "python -m pipeline.build_vectorstore\n"
-        "python -m pipeline.build_kgraph\n"
-        "python -m pipeline.precompute_cache",
-    )
+    messagebox.showinfo(app.t("menu_ai"), app.t("ingest_howto"))
